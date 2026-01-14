@@ -1,0 +1,251 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --Blue-500: hsl(220, 98%, 61%);
+
+  --Gray-50: hsl(0, 0%, 98%);
+  --Purple-300: hsl(234, 39%, 85%);
+  --Gray-300: hsl(233, 11%, 84%);
+  --Gray-600: hsl(236, 9%, 61%);
+  --Navy-850: hsl(235, 19%, 35%);
+
+  --Navy-95: hsl(235, 21%, 11%);
+  --Navy-900: hsl(235, 24%, 19%);
+  --Purple-300: hsl(234, 39%, 85%);
+
+  --Purple-600: hsl(235, 16%, 43%);
+  --Purple-700: hsl(233, 14%, 35%);
+  --Purple-800: hsl(237, 14%, 26%);
+  --Gray-600: hsl(236, 9%, 61%);
+}
+
+.container {
+  font-family: "Josefin Sans", sans-serif;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-color: whitesmoke;
+  width: 100%;
+  min-height: 100vh;
+}
+header {
+  background-image: url(./images/bg-mobile-light.jpg);
+  display: flex;
+  width: 100%;
+  min-height: 40vh;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+  padding: 30px 10px;
+  position: relative;
+}
+.darkImg {
+  width: 20px;
+  background-color: transparent;
+  position: absolute;
+  border: none;
+  top: 30px;
+  right: 10%;
+}
+.dark-mode {
+  background-color: #111;
+  color: #fff !important;
+}
+body.dark-mode .container {
+  background: var(--Purple-800);
+  color: #fff;
+  box-shadow: none;
+}
+body.dark-mode .row,
+body.dark-mode .todo-section {
+  background: var(--Navy-900);
+  color: #fff;
+  box-shadow: none;
+}
+
+body.dark-mode .input-box::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-box {
+  border: none;
+  outline-style: none;
+  background-color: transparent;
+}
+.input-button {
+  width: 50px;
+  /* background-size: 25px 25px; */
+  padding-left: 50px;
+  text-align: end;
+}
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* adjust spacing as needed */
+}
+
+.input-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.input-button img {
+  width: 24px; /* adjust size as needed */
+  height: 24px;
+}
+.cross-icon {
+  width: 10px;
+  height: 10px;
+  float: right; 
+  cursor: pointer; 
+  margin-left: 100px;
+  margin-top: 10px;
+}
+ul li.checked:before {
+  background-image: url('./images//icon-check.svg');
+}
+
+ul li.checked {
+  text-decoration: line-through;
+}
+.list {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+ul li.checked{
+  text-decoration: line-through;
+}
+ul li.checked::before{
+  text-decoration: line-through;
+  background-image: url(/check.png);
+}
+.row {
+  transform: translateX(-50%);
+  max-width: 400px;
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  width: 90%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  z-index: 2;
+}
+
+.todo-section {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  padding-bottom: 0;
+  transform: translateX(-50%);
+  max-width: 400px;
+  width: 90%;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 20px 0px 30px 0px;
+  z-index: 2;
+  margin: 0;
+}
+.delete {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  padding: 30px;
+  margin-top: 20px;
+  border-top: 0.5px solid black;
+}
+
+.todo-footer {
+  position: static;
+  top: auto;
+  left: auto;
+  transform: none;
+}
+
+.filters {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.filters button {
+  background: none;
+  border: none;
+  color: #888;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+  font-size: 1rem;
+  border-radius: 6px;
+  padding: 2px 10px;
+}
+
+.filters button.active,
+.filters button:hover {
+  color: #4b2995;
+  background: #ede7fa;
+}
+
+.todo-footer .clear {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.todo-footer .clear:hover {
+  color: #4b2995;
+}
+ul li {
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px 12px 50px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+ul li::before {
+  content: "";
+  position: absolute;
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+  background-image: url(./images/unchecked.png);
+
+  background-size: cover;
+  /* background-position: center; */
+  top: 12px;
+  left: 18px;
+}
+li.checked::before {
+  text-decoration: line-through;
+  background-image: url(./images/icon-check.svg);
+}
+@media (max-width: 600px) {
+  .todo-footer {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 8px;
+    font-size: 0.95rem;
+  }
+  .filters {
+    gap: 10px;
+  }
+}
